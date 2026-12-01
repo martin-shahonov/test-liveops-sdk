@@ -17,17 +17,11 @@ export class Machine extends EventEmitter {
 
         this._machine = this.init()
 
-        this.logDefinition()
         this.toggleListeners('on')
     }
 
     get instance() {
         return this._machine
-    }
-
-    /** Logs the machine as `createMachine(...)` code, to copy-paste into the Stately visualizer (https://stately.ai/viz). */
-    logDefinition(): void {
-        console.log(`const machine = createMachine(${JSON.stringify(this._machine.config, null, 2)})`)
     }
 
     destroy() {
